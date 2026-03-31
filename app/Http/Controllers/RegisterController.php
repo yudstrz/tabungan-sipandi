@@ -1,3 +1,5 @@
+<?php
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
@@ -14,7 +16,7 @@ class RegisterController extends Controller
     {
         $request->validate([
             'nama' => 'required|string|max:255',
-            'nik' => 'required|integer',
+            'nik' => 'required|string|max:16',
             'email' => 'required|string|email|max:255|unique:user',
             'alamat' => 'required|string|max:255',
             'bukti' => 'required|file|max:2048',

@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('user', function (Blueprint $table) {
             $table->id();
+            $table->string('nama');
+            $table->string('nik', 16);
+            $table->string('email')->unique();
+            $table->text('alamat');
+            $table->binary('bukti');
             $table->timestamps();
         });
     }
