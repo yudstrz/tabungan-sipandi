@@ -1,56 +1,92 @@
-# Tabungan Sipandi - Sistem Digitalisasi Tabungan
+# Sipandi - Sistem Integrasi Pengelolaan Dana Anak Binaan
 
-## Latar Belakang Proyek
+![Sipandi Banner](https://via.placeholder.com/1200x400/007bff/ffffff?text=Tabungan+Sipandi+-+Mini+ERP+Panti+Asuhan)
 
-Tabungan Sipandi pada mulanya berjalan dengan sistem pendataan dan registrasi yang masih sepenuhnya **manual** dan **tidak terkoneksi satu sama lain**. Data pendaftar, formulir fisik, serta bukti identitas anggota terpencar dan sulit untuk dikelola. Tidak adanya sinkronisasi ini sering kali menyebabkan lamanya pelayanan, redudansi pencatatan, dan risiko hilangnya dokumen.
+Sipandi adalah aplikasi **Mini ERP & Sistem Point-of-Sales (POS)** berbasis web yang dirancang khusus untuk mengelola sirkulasi dana, tabungan, dan pembelanjaan Anak Binaan di organisasi atau panti asuhan secara tersentralisasi dan transparan.
 
-Demi mengatasi permasalahan tersebut, aplikasi **Tabungan Sipandi** ini dibuat untuk mewujudkan **digitalisasi** dan menciptakan konektivitas antar data. Dengan sistem _online_ terpusat, seluruh alur pendaftaran dari mulai pengisian NIK hingga penyimpanan bukti registrasi kini langsung terekam dan saling terintegrasi ke dalam satu entri basis data.
+Aplikasi ini tidak sekadar mencatat saldo, melainkan membantun ekosistem keuangan yang terkoordinasi antara **Orang Tua / Wali**, staf operasional (**Kasir/Kantin**), dan otoritas pusat (**Admin Yayasan**).
 
-## Hasil Proyek & Fitur Utama
+---
 
-Berdasarkan arsitektur yang telah dibangun, proyek ini mencakup solusi-solusi berikut:
+## 🌟 Fitur Unggulan
 
-1. **Digitalisasi Pendaftaran (*Paperless*)**
-   Sistem telah memodernisasi bentuk pendaftaran kertas menjadi form digital. Sistem meminta input kunci:
-   - `Nama Lengkap`
-   - `NIK (Nomor Induk Kependudukan)`: Kapasitas NIK telah dikonfigurasi menggunakan string 16-digit di database agar tidak terjadi *integer overflow* maupun identitas tak valid.
-   - `Email & Alamat Lengkap`
-   
-2. **Penyimpanan Bukti Terintegrasi (BLOB/Binary)**
-   Dokumen persyaratan fisik atau bukti pendaftaran digantikan dengan teknologi unggah file (*File Upload*). File digital ini secara aman dienkapsulasi dan disimpan langsung ke dalam database (*binary content*), mencegah bukti tercecer seperti pada sistem manual lama.
+Sistem ini menggunakan arsitektur *Role-Based Access Control* (Multi-Peran) dengan 3 panel ekosistem utama:
 
-3. **Manajemen Nasabah & Tabel Responsif (Mobile-Ready)**
-   Sistem kini dilengkapi dengan dashboard daftar anggota yang memiliki fitur:
-   - **Tabel Antarmuka Modern**: Navigasi tabel di desktop yang bersih dengan fitur pencarian langsung (*Live Search*).
-   - **Card-Transformation (Mobile)**: Pada layar HP, tabel otomatis berubah menjadi kartu (*Cards*) info yang elegan agar mudah dibaca.
-   - **Modal View & CRUD**: Fitur pop-up untuk melihat foto bukti identitas tanpa pindah halaman, serta kemampuan untuk memperbarui (Edit) dan menghapus data nasabah secara instan.
+### 1. Panel Otoritas Admin (Executive Dashboard)
+- **Top-Level Monitoring**: Memantau perputaran **Total Rekening Bank Bersama** (dana fisik gabungan milik seluruh anak binaan) secara *real-time*.
+- **Validasi Satu Pintu**: Semua uang kiriman dari wali (via transfer Bank BRI resmi) wajib melalui persetujuan (Acc) Admin agar saldo anak sah bertambah.
+- **Log Histori**: Akses *read-only* seluruh transaksi uang masuk (Top-Up) dan uang keluar (Belanja).
 
-4. **UI/UX Modern, Elegan & Kompatibel untuk Mobile**
-   Sisi UI/UX telah dirombak mutlak untuk menjamin estetika kelas perbankan modern:
-   - **Responsif**: Struktur form dan tabel sangat fleksibel dan nyaman diakses dari _smartphone_ maupun _desktop_.
-   - **Skema Warna Konsisten**: Mempertahankan _brand identity_ warna **Biru Sipandi (#007bff)** dengan latar abu cerah (**#f8f9fa**), ditambah dengan desain *Shadow Depth* ala aplikasi *fintech* populer.
-   - **Interaktif UX**: Mengusung area interaktif *Drag and Drop* untuk pengunggahan bukti dengan transisi *hover* yang sangat halus (*fluid/micro-interactions*).
+### 2. Mesin Kasir & Koperasi (Smart POS)
+- **Shopping Cart Integrations**: Kasir dapat melayani jajanan/belanja anak di lapangan melalui antarmuka *Point-of-Sales* berbasis web.
+- **Auto-Deduct Saldo**: Saat Checkout, saldo anak otomatis terpotong dari *database* (tanpa butuh Acc Admin), dan stok barang otomatis berkurang.
+- **Inventaris Barang (CRUD)**: Kasir dapat menambah daftar barang dagangan beserta gambar, harga, dan manajemen batas stok.
+- **Setoran Tunai**: Modul penerimaan uang fisik dari wali yang datang langsung ke panti.
 
-4. **Mesin Backend Berbasis Laravel**
-   Memanfaatkan kestabilan dari framework MVC (Laravel) yang memvalidasi *request*. Sistem MVC memastikan *Controller* (`RegisterController`) menjaga agar email yang didaftarkan terjamin unik (*Unique*), dan memastikan format data valid sebelum direkam ke database.
+### 3. Portal Dashboard Wali (Laporan Mobile-Banking)
+- **Self-Service NIK Linking**: Pendaftaran akun aman. Wali hanya bisa mendaftar dan menghubungkan akun mereka menggunakan 16 digit NIK Anak Binaan yang telah terdaftar di *server* Panti.
+- **Multiple Children Tracking**: Jika satu wali memiliki lebih dari 1 anak binaan, sistem menyediakan opsi pindah anak secara mulus (*seamless switch*).
+- **Detil Laporan Pengeluaran**: Layaknya M-Banking, wali bisa melihat **Struk Digital** harian (Misal: *Rabu - Belanja 1x Susu Kotak, 2x Pensil*).
+- **Gerbang Top-Up Resmi**: Permintaan instruksi setoran yang diawasi keamanan tinggi.
 
-## Cara Menjalankan
+---
 
-1. Instalasi dependensi PHP:
+## 🛠 Teknologi yang Digunakan
+
+- **Backend**: Laravel 11 (PHP 8.2+)
+- **Database**: SQLite (Development) / MySQL/PostgreSQL (Production)
+- **Frontend**: HTML5, Blade Templating, Vanilla CSS3 (Custom SaaS-Grade Styling)
+- **Logika Cart POS**: Vanilla JavaScript (`cart-state`, `event listeners`)
+
+---
+
+## 🚀 Instalasi & Cara Menjalankan (Local)
+
+1. **Clone Repositori Lengkap**
+   ```bash
+   git clone https://github.com/yudstrz/tabungan-sipandi.git
+   cd tabungan-sipandi
+   ```
+
+2. **Instal Dependensi**
    ```bash
    composer install
    ```
-2. Pastikan file `.env` telah dikonfigurasi dengan profil Database Anda (MySQL/PostgreSQL/sqlite dsb).
-3. Jalankan rute database agar struktur penyimpanan digital terbentuk:
+
+3. **Duplikasi Konfigurasi Lingkungan (ENV)**
    ```bash
-   php artisan migrate
+   cp .env.example .env
    ```
-4. Hidupkan server:
+
+4. **Siapkan Kunci Aplikasi & Database**
+   ```bash
+   php artisan key:generate
+   ```
+   *(Secara bawaan menggunakan DB_CONNECTION=sqlite. Jika Anda menggunakan MySQL, ubah di `.env` terlebih dahulu)*
+
+5. **Lakukan Migrasi & Inject Data Awal (Dummy Data)**
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
+   > Perintah ini sangat penting karena akan membuat akun **Admin**, **Kasir**, dan beberapa **Anak Binaan + Barang Dagangan Kantin** awal.
+
+6. **Jalankan Peladen Lokal**
    ```bash
    php artisan serve
    ```
-5. Akses *portal* pendaftarannya di `http://127.0.0.1:8000/register`.
-6. Akses *daftar anggota* di `http://127.0.0.1:8000/members`.
+   **Buka di Browser**: `http://127.0.0.1:8000`
 
 ---
-*Proyek ini diciptakan sebagai transisi nyata Tabungan Sipandi dari sistem tertinggal menjadi ekosistem digital yang bersih, terhubung, dan efisien.*
+
+## 🔑 Hak Akses Pengujian (*Test Credentials*)
+
+Setelah perintah *seed* berhasil, Anda dapat mengakses 3 portal tersebut menggunakan data:
+
+| Peran | Login Tautan | Alamat Email | Password |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `/login` | `admin@sipandi.com` | `password123` |
+| **Kasir** | `/login` | `kasir@sipandi.com` | `password123` |
+| **Orang Tua**| `/login` *(atau Register via NIK: `3210000000000001`)* | `ortu@sipandi.com` | `password123` |
+
+---
+*Didesain dan dikembangkan sebagai solusi teknologi ekosistem finansial generasi mendatang untuk Yayasan & Panti Asuhan Terpadu.*
