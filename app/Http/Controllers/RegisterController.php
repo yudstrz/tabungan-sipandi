@@ -34,4 +34,39 @@ class RegisterController extends Controller
 
         return redirect()->back()->with('success', 'Registration successful!');
     }
+    public function index()
+    {
+        $users = User::all();
+        return view('members', compact('users'));
+    }
+
+    public function showBukti(User $user)
+    {
+        return response($user->bukti)->header('Content-Type', 'image/jpeg');
+    }
+
+    public function update(Request $request, User $user)
+    {
+        $request->validate([
+            'nama' => 'required|string|max:255',
+            'nik' => 'required|string|max:16',
+            'email' => 'required|string|email|max:255|unique:user,email,' . $user->id,
+            'alamat' => 'required|string|max:255',
+        ]);
+
+        $user->update([
+            'nama' => $request->nama,
+            'nik' => $request->nik,
+            'email' => $request->email,
+            'alamat' => $request->alamat,
+        ]);
+
+        return redirect()->back()->with('success', 'Data nasabah berhasil diperbarui!');
+    }
+
+    public function destroy(User $user)
+    {
+        $user->delete();
+        return redirect()->back()->with('success', 'Data nasabah berhasil dihapus!');
+    }
 }

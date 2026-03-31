@@ -19,9 +19,15 @@ Berdasarkan arsitektur yang telah dibangun, proyek ini mencakup solusi-solusi be
 2. **Penyimpanan Bukti Terintegrasi (BLOB/Binary)**
    Dokumen persyaratan fisik atau bukti pendaftaran digantikan dengan teknologi unggah file (*File Upload*). File digital ini secara aman dienkapsulasi dan disimpan langsung ke dalam database (*binary content*), mencegah bukti tercecer seperti pada sistem manual lama.
 
-3. **UI/UX Modern, Elegan & Kompatibel untuk Mobile**
+3. **Manajemen Nasabah & Tabel Responsif (Mobile-Ready)**
+   Sistem kini dilengkapi dengan dashboard daftar anggota yang memiliki fitur:
+   - **Tabel Antarmuka Modern**: Navigasi tabel di desktop yang bersih dengan fitur pencarian langsung (*Live Search*).
+   - **Card-Transformation (Mobile)**: Pada layar HP, tabel otomatis berubah menjadi kartu (*Cards*) info yang elegan agar mudah dibaca.
+   - **Modal View & CRUD**: Fitur pop-up untuk melihat foto bukti identitas tanpa pindah halaman, serta kemampuan untuk memperbarui (Edit) dan menghapus data nasabah secara instan.
+
+4. **UI/UX Modern, Elegan & Kompatibel untuk Mobile**
    Sisi UI/UX telah dirombak mutlak untuk menjamin estetika kelas perbankan modern:
-   - **Responsif**: Struktur form sangat fleksibel dan nyaman diakses dari _smartphone_ maupun _desktop_.
+   - **Responsif**: Struktur form dan tabel sangat fleksibel dan nyaman diakses dari _smartphone_ maupun _desktop_.
    - **Skema Warna Konsisten**: Mempertahankan _brand identity_ warna **Biru Sipandi (#007bff)** dengan latar abu cerah (**#f8f9fa**), ditambah dengan desain *Shadow Depth* ala aplikasi *fintech* populer.
    - **Interaktif UX**: Mengusung area interaktif *Drag and Drop* untuk pengunggahan bukti dengan transisi *hover* yang sangat halus (*fluid/micro-interactions*).
 
@@ -44,6 +50,7 @@ Berdasarkan arsitektur yang telah dibangun, proyek ini mencakup solusi-solusi be
    php artisan serve
    ```
 5. Akses *portal* pendaftarannya di `http://127.0.0.1:8000/register`.
+6. Akses *daftar anggota* di `http://127.0.0.1:8000/members`.
 
 ---
 *Proyek ini diciptakan sebagai transisi nyata Tabungan Sipandi dari sistem tertinggal menjadi ekosistem digital yang bersih, terhubung, dan efisien.*
