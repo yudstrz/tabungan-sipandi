@@ -6,7 +6,7 @@ Tabungan Sipandi pada mulanya berjalan dengan sistem pendataan dan registrasi ya
 
 Demi mengatasi permasalahan tersebut, aplikasi **Tabungan Sipandi** ini dibuat untuk mewujudkan **digitalisasi** dan menciptakan konektivitas antar data. Dengan sistem _online_ terpusat, seluruh alur pendaftaran dari mulai pengisian NIK hingga penyimpanan bukti registrasi kini langsung terekam dan saling terintegrasi ke dalam satu entri basis data.
 
-## ✨ Analisa Proyek & Fitur Utama
+## Hasil Proyek & Fitur Utama
 
 Berdasarkan arsitektur yang telah dibangun, proyek ini mencakup solusi-solusi berikut:
 
@@ -28,7 +28,7 @@ Berdasarkan arsitektur yang telah dibangun, proyek ini mencakup solusi-solusi be
 4. **Mesin Backend Berbasis Laravel**
    Memanfaatkan kestabilan dari framework MVC (Laravel) yang memvalidasi *request*. Sistem MVC memastikan *Controller* (`RegisterController`) menjaga agar email yang didaftarkan terjamin unik (*Unique*), dan memastikan format data valid sebelum direkam ke database.
 
-## 🚀 Cara Menjalankan
+## Cara Menjalankan
 
 1. Instalasi dependensi PHP:
    ```bash
