@@ -44,6 +44,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('admin/reject/{transaksi}', [TransaksiController::class, 'reject'])->name('admin.reject');
     Route::post('admin/deposit/manual', [TransaksiController::class, 'storeManualDeposit'])->name('admin.deposit.manual');
     Route::post('admin/anak', [TransaksiController::class, 'storeAnak'])->name('admin.anak.store');
+    Route::get('admin/anak/{anak}', [TransaksiController::class, 'showAnak'])->name('admin.anak.show');
     Route::put('admin/anak/{anak}', [TransaksiController::class, 'updateAnak'])->name('admin.anak.update');
     Route::delete('admin/anak/{anak}', [TransaksiController::class, 'destroyAnak'])->name('admin.anak.destroy');
 });

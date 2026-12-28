@@ -211,6 +211,17 @@ class TransaksiController extends Controller
         return redirect()->back()->with('success', 'Data anak binaan berhasil ditambahkan.');
     }
 
+    public function showAnak(AnakBinaan $anak)
+    {
+        $anak->load('parents');
+        $transactions = Transaksi::where('anak_binaan_id', $anak->id)->with('user')->latest()->get();
+        $purchases = Pembelian::where('anak_binaan_id', $anak->id)->with(['kasir', 'details.barang'])->latest()->get();
+        $totalMasuk = $transactions->where('status', 'approved')->sum('nominal');
+        $totalKeluar = $purchases->sum('total_harga');
+
+        return view('admin_anak_detail', compact('anak', 'transactions', 'purchases', 'totalMasuk', 'totalKeluar'));
+    }
+
     public function updateAnak(Request $request, AnakBinaan $anak)
     {
         $validated = $request->validate([

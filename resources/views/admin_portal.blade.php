@@ -266,11 +266,12 @@
                     @foreach($anakList as $idx => $anak)
                     <tr class="anak-row">
                         <td>{{ $idx + 1 }}</td>
-                        <td><strong>{{ $anak->nama }}</strong></td>
+                        <td><a href="{{ route('admin.anak.show', $anak->id) }}" style="color: var(--dark); font-weight: 700;">{{ $anak->nama }}</a></td>
                         <td><code>{{ $anak->nik }}</code></td>
                         <td>{{ $anak->alamat }}</td>
                         <td style="font-weight: 700; color: var(--primary); white-space: nowrap;">Rp {{ number_format($anak->saldo, 0, ',', '.') }}</td>
                         <td style="white-space: nowrap;">
+                            <a href="{{ route('admin.anak.show', $anak->id) }}" class="action-btn" style="background: var(--light); color: var(--dark); border: 1px solid var(--border); display: inline-block; margin-right: 4px;">Detail</a>
                             <button type="button" class="action-btn" style="background: var(--primary-light); color: var(--primary-hover);"
                                 data-url="{{ route('admin.anak.update', $anak->id) }}"
                                 data-nama="{{ $anak->nama }}"
