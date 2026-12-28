@@ -106,44 +106,68 @@
         </div>
 
         <div class="main-grid">
-            <!-- Left: Riwayat POS (Jajan) & Tabungan -->
+            <!-- Left: Riwayat Belanja (Struk Digital) & Setoran Tabungan -->
             <div class="sipandi-card">
                 <div class="section-header">
-                    <h3 class="section-title">Riwayat Transaksi Terakhir</h3>
+                    <h3 class="section-title">Riwayat Belanja Koperasi - {{ $activeChild->nama }}</h3>
                 </div>
-                
-                <div class="transaction-list">
+
+                <div class="transaction-list" style="margin-bottom: 28px;">
                     @forelse($purchases as $purchase)
-                        <div class="transaction-item">
-                            <div class="t-left">
-                                <div class="t-icon out">-</div>
-                                <div class="t-info">
-                                    <h4>Belanja Kantin (POS) - {{ $purchase->anakBinaan->nama ?? $activeChild->nama }}</h4>
-                                    <p>{{ $purchase->created_at->format('d M Y, H:i') }} | Kasir: {{ $purchase->kasir->name ?? '-' }}</p>
-                                    @if($purchase->details->count() > 0)
-                                        <p style="font-size: 12px; color: var(--text-main); margin-top: 3px;">
-                                            @foreach($purchase->details as $d)
-                                                {{ $d->jumlah }}x {{ $d->barang->nama ?? 'Barang' }}@if(!$loop->last), @endif
-                                            @endforeach
-                                        </p>
-                                    @endif
+                        <div style="border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; background: white;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);">
+                                <div>
+                                    <div style="font-size: 14px; font-weight: 700; color: var(--dark);">
+                                        {{ $purchase->created_at->format('d M Y, H:i') }} WIB
+                                    </div>
+                                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+                                        Kasir: {{ $purchase->kasir->name ?? '-' }} | {{ $purchase->details->sum('jumlah') }} item
+                                    </div>
+                                </div>
+                                <div class="t-amount out" style="font-size: 15px; font-weight: 700; white-space: nowrap;">
+                                    - Rp {{ number_format($purchase->total_harga, 0, ',', '.') }}
                                 </div>
                             </div>
-                            <div class="t-right">
-                                <div class="t-amount out">- Rp {{ number_format($purchase->total_harga, 0, ',', '.') }}</div>
-                            </div>
+
+                            @if($purchase->details->count() > 0)
+                                <div style="margin-top: 10px; display: grid; gap: 6px;">
+                                    @foreach($purchase->details as $d)
+                                        <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--text-main);">
+                                            <span>
+                                                <strong>{{ $d->barang->nama ?? 'Barang' }}</strong>
+                                                <span style="color: var(--text-muted);">({{ $d->jumlah }} x Rp {{ number_format($d->harga_satuan, 0, ',', '.') }})</span>
+                                            </span>
+                                            <span style="white-space: nowrap; color: var(--dark);">
+                                                Rp {{ number_format($d->subtotal, 0, ',', '.') }}
+                                            </span>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endif
                         </div>
                     @empty
-                        <div style="text-align: center; padding: 20px; color: #999; font-size: 14px;">Belum ada riwayat belanja kantin untuk {{ $activeChild->nama }}.</div>
+                        <div style="text-align: center; padding: 20px; color: var(--text-muted); font-size: 14px; border: 1px solid var(--border); border-radius: var(--radius-lg);">
+                            Belum ada riwayat belanja koperasi untuk {{ $activeChild->nama }}.
+                        </div>
                     @endforelse
+                </div>
 
+                <div class="section-header" style="margin-top: 8px;">
+                    <h3 class="section-title">Riwayat Setoran (Top-Up) - {{ $activeChild->nama }}</h3>
+                </div>
+
+                <div class="transaction-list">
                     @forelse($myTransactions as $trx)
+                        @php
+                            $statusLabel = $trx->status === 'approved' ? 'Disetujui' : ($trx->status === 'pending' ? 'Menunggu' : 'Ditolak');
+                            $statusClass = $trx->status === 'approved' ? 'approved' : ($trx->status === 'pending' ? 'pending' : 'rejected');
+                        @endphp
                         <div class="transaction-item">
                             <div class="t-left">
                                 <div class="t-icon in">+</div>
                                 <div class="t-info">
-                                    <h4>Setor Tabungan ({{ ucfirst($trx->metode) }}) - {{ $activeChild->nama }}</h4>
-                                    <p>{{ $trx->created_at->format('d M Y, H:i') }} | Status: <span class="badge badge-{{ $trx->status == 'approved' ? 'approved' : ($trx->status == 'pending' ? 'pending' : 'rejected') }}">{{ $trx->status }}</span></p>
+                                    <h4>Setoran {{ $trx->metode === 'transfer' ? 'Transfer Bank' : 'Tunai Kasir' }}</h4>
+                                    <p>{{ $trx->created_at->format('d M Y, H:i') }} WIB | <span class="badge badge-{{ $statusClass }}">{{ $statusLabel }}</span></p>
                                 </div>
                             </div>
                             <div class="t-right">
@@ -151,7 +175,9 @@
                             </div>
                         </div>
                     @empty
-                        <div style="text-align: center; padding: 14px; color: #999; font-size: 13px;">Belum ada riwayat setoran untuk {{ $activeChild->nama }}.</div>
+                        <div style="text-align: center; padding: 14px; color: var(--text-muted); font-size: 13px; border: 1px solid var(--border); border-radius: var(--radius-lg);">
+                            Belum ada riwayat setoran untuk {{ $activeChild->nama }}.
+                        </div>
                     @endforelse
                 </div>
             </div>
