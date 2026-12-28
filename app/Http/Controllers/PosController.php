@@ -19,10 +19,10 @@ class PosController extends Controller
             'nama' => 'required|string|max:255',
             'harga' => 'required|numeric|min:0',
             'stok' => 'required|integer|min:0',
-            'gambar' => 'nullable|url',
+            'gambar' => 'nullable|string|max:500',
         ]);
 
-        Barang::create($request->all());
+        Barang::create($request->only(['nama', 'harga', 'stok', 'gambar']));
         return redirect()->back()->with('success', 'Barang berhasil ditambahkan.');
     }
 
@@ -32,10 +32,10 @@ class PosController extends Controller
             'nama' => 'required|string|max:255',
             'harga' => 'required|numeric|min:0',
             'stok' => 'required|integer|min:0',
-            'gambar' => 'nullable|url',
+            'gambar' => 'nullable|string|max:500',
         ]);
 
-        $barang->update($request->all());
+        $barang->update($request->only(['nama', 'harga', 'stok', 'gambar']));
         return redirect()->back()->with('success', 'Barang berhasil diperbarui.');
     }
 

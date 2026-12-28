@@ -154,10 +154,18 @@
                             <td>
                                 <span class="badge {{ $b->stok < 10 ? 'badge-rejected' : 'badge-approved' }}">{{ $b->stok }} item</span>
                             </td>
-                            <td>
+                            <td style="white-space: nowrap;">
+                                <button type="button"
+                                    style="background:var(--primary-light);border:1px solid #bfdbfe;color:var(--primary-hover);padding:4px 10px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;margin-right:4px;"
+                                    data-url="{{ route('kasir.barang.update', $b->id) }}"
+                                    data-nama="{{ $b->nama }}"
+                                    data-harga="{{ (int) $b->harga }}"
+                                    data-stok="{{ (int) $b->stok }}"
+                                    data-gambar="{{ $b->gambar }}"
+                                    onclick="openEditBarang(this)">Edit</button>
                                 <form action="{{ route('kasir.barang.destroy', $b->id) }}" method="POST" style="display:inline;">
                                     @csrf @method('DELETE')
-                                    <button type="submit" style="background:#fff;border:1px solid var(--danger);color:var(--danger);padding:4px 8px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;" onclick="return confirm('Yakin hapus barang ini?')">Hapus</button>
+                                    <button type="submit" style="background:#fff;border:1px solid var(--danger);color:var(--danger);padding:4px 10px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;" onclick="return confirm('Yakin hapus barang ini?')">Hapus</button>
                                 </form>
                             </td>
                         </tr>
@@ -202,15 +210,39 @@
                 <div style="margin-bottom: 15px;"><label class="form-label">Nama Barang</label><input type="text" name="nama" class="form-input" required></div>
                 <div style="margin-bottom: 15px;"><label class="form-label">Harga Satuan (Rp)</label><input type="number" name="harga" class="form-input" required min="0"></div>
                 <div style="margin-bottom: 15px;"><label class="form-label">Stok Fisik</label><input type="number" name="stok" class="form-input" required min="0"></div>
-                <div style="margin-bottom: 25px;"><label class="form-label">URL Link Gambar (Opsional)</label><input type="url" name="gambar" class="form-input" placeholder="https://..."></div>
+                <div style="margin-bottom: 25px;"><label class="form-label">URL / Path Gambar (Opsional)</label><input type="text" name="gambar" class="form-input" placeholder="https://... atau /images/produk/..."></div>
                 <button type="submit" class="btn-primary" style="width: 100%; margin-bottom: 10px;">Simpan ke Kasir</button>
                 <button type="button" onclick="document.getElementById('addSarangModal').style.display='none'" class="btn-primary-outline" style="width: 100%; border: none;">Batal</button>
             </form>
         </div>
     </div>
 
+    <!-- Modal Form Edit Barang -->
+    <div id="editBarangModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15,23,42,0.5); z-index: 2000; align-items: center; justify-content: center; padding: 20px;">
+        <div style="background: white; padding: 28px; border-radius: var(--radius-xl); max-width: 420px; width: 100%; border: 1px solid var(--border);">
+            <h3 style="margin-bottom: 15px;">Edit Barang &amp; Stok</h3>
+            <form id="formEditBarang" method="POST">
+                @csrf @method('PUT')
+                <div style="margin-bottom: 14px;"><label class="form-label">Nama Barang</label><input type="text" id="editBarangNama" name="nama" class="form-input" required></div>
+                <div style="margin-bottom: 14px;"><label class="form-label">Harga Satuan (Rp)</label><input type="number" id="editBarangHarga" name="harga" class="form-input" required min="0"></div>
+                <div style="margin-bottom: 14px;"><label class="form-label">Stok Fisik</label><input type="number" id="editBarangStok" name="stok" class="form-input" required min="0"></div>
+                <div style="margin-bottom: 22px;"><label class="form-label">URL / Path Gambar (Opsional)</label><input type="text" id="editBarangGambar" name="gambar" class="form-input" placeholder="https://... atau /images/produk/..."></div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-bottom: 8px;">Simpan Perubahan</button>
+                <button type="button" onclick="document.getElementById('editBarangModal').style.display='none'" class="btn-primary-outline" style="width: 100%; padding: 10px; border-radius: 8px; cursor: pointer;">Batal</button>
+            </form>
+        </div>
+    </div>
+
 @push('scripts')
 <script>
+    function openEditBarang(btn) {
+        document.getElementById('formEditBarang').action = btn.dataset.url;
+        document.getElementById('editBarangNama').value = btn.dataset.nama;
+        document.getElementById('editBarangHarga').value = btn.dataset.harga;
+        document.getElementById('editBarangStok').value = btn.dataset.stok;
+        document.getElementById('editBarangGambar').value = btn.dataset.gambar || '';
+        document.getElementById('editBarangModal').style.display = 'flex';
+    }
     // Tab Controller
     function switchTab(tabId) {
         document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
