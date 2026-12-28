@@ -63,9 +63,11 @@
         </div>
         <div>
             @if($children->count() > 1)
-                <select class="form-input" style="width: auto; padding: 10px 15px;">
+                <select class="form-input" style="width: auto; padding: 10px 15px;" onchange="if(this.value) window.location.href=this.value;">
                     @foreach($children as $child)
-                        <option value="{{ $child->id }}">{{ $child->nama }}</option>
+                        <option value="{{ route('parent.portal', ['anak_id' => $child->id]) }}" {{ (isset($activeChild) && $activeChild->id === $child->id) ? 'selected' : '' }}>
+                            {{ $child->nama }} (Rp {{ number_format($child->saldo, 0, ',', '.') }})
+                        </option>
                     @endforeach
                 </select>
             @endif
@@ -73,8 +75,7 @@
     </div>
 
     @php
-        // Ambil anak pertama sebagai default tampilan jika belum support dynamic switch via ajax
-        $activeChild = $children->first();
+        $activeChild = $activeChild ?? $children->first();
     @endphp
 
     @if(!$activeChild)
@@ -112,13 +113,20 @@
                 </div>
                 
                 <div class="transaction-list">
-                    @forelse($purchases->take(5) as $purchase)
+                    @forelse($purchases as $purchase)
                         <div class="transaction-item">
                             <div class="t-left">
                                 <div class="t-icon out">-</div>
                                 <div class="t-info">
-                                    <h4>Belanja Kantin (POS)</h4>
-                                    <p>{{ $purchase->created_at->format('d M Y, H:i') }} • {{ $purchase->details->sum('jumlah') }} Barang</p>
+                                    <h4>Belanja Kantin (POS) - {{ $purchase->anakBinaan->nama ?? $activeChild->nama }}</h4>
+                                    <p>{{ $purchase->created_at->format('d M Y, H:i') }} | Kasir: {{ $purchase->kasir->name ?? '-' }}</p>
+                                    @if($purchase->details->count() > 0)
+                                        <p style="font-size: 12px; color: var(--text-main); margin-top: 3px;">
+                                            @foreach($purchase->details as $d)
+                                                {{ $d->jumlah }}x {{ $d->barang->nama ?? 'Barang' }}@if(!$loop->last), @endif
+                                            @endforeach
+                                        </p>
+                                    @endif
                                 </div>
                             </div>
                             <div class="t-right">
@@ -126,23 +134,25 @@
                             </div>
                         </div>
                     @empty
-                        <div style="text-align: center; padding: 20px; color: #999; font-size: 14px;">Belum ada riwayat belanja kantin.</div>
+                        <div style="text-align: center; padding: 20px; color: #999; font-size: 14px;">Belum ada riwayat belanja kantin untuk {{ $activeChild->nama }}.</div>
                     @endforelse
 
-                    @foreach($myTransactions->take(3) as $trx)
+                    @forelse($myTransactions as $trx)
                         <div class="transaction-item">
                             <div class="t-left">
                                 <div class="t-icon in">+</div>
                                 <div class="t-info">
-                                    <h4>Setor Tabungan ({{ ucfirst($trx->metode) }})</h4>
-                                    <p>{{ $trx->created_at->format('d M Y, H:i') }} • Status: <span class="badge badge-{{ $trx->status == 'approved' ? 'approved' : ($trx->status == 'pending' ? 'pending' : 'rejected') }}">{{ $trx->status }}</span></p>
+                                    <h4>Setor Tabungan ({{ ucfirst($trx->metode) }}) - {{ $activeChild->nama }}</h4>
+                                    <p>{{ $trx->created_at->format('d M Y, H:i') }} | Status: <span class="badge badge-{{ $trx->status == 'approved' ? 'approved' : ($trx->status == 'pending' ? 'pending' : 'rejected') }}">{{ $trx->status }}</span></p>
                                 </div>
                             </div>
                             <div class="t-right">
                                 <div class="t-amount in">+ Rp {{ number_format($trx->nominal, 0, ',', '.') }}</div>
                             </div>
                         </div>
-                    @endforeach
+                    @empty
+                        <div style="text-align: center; padding: 14px; color: #999; font-size: 13px;">Belum ada riwayat setoran untuk {{ $activeChild->nama }}.</div>
+                    @endforelse
                 </div>
             </div>
 

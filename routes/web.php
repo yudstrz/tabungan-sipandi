@@ -11,9 +11,9 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-// Bagian 2: Hub Demo & Login Instan
+// Bagian 2: Hub Demo & Login Instan (GET/POST & tanpa CSRF agar tidak 419 di Vercel serverless)
 Route::get('demo', [DemoController::class, 'index'])->name('demo.index');
-Route::post('demo/login/{role}', [DemoController::class, 'loginAs'])->name('demo.login');
+Route::match(['get', 'post'], 'demo/login/{role}', [DemoController::class, 'loginAs'])->name('demo.login');
 
 // Autentikasi
 Route::get('login', [AuthController::class, 'showLogin'])->name('login');

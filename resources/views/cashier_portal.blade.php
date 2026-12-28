@@ -19,8 +19,10 @@
     .tab-content.active { display: block; }
 
     /* POS Grid (Tab 1) */
-    .pos-layout { display: grid; grid-template-columns: 2.5fr 1fr; gap: 30px; }
-    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+    .pos-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+    .pos-layout > * { min-width: 0; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+    @media (max-width: 960px) { .pos-layout { grid-template-columns: 1fr; } .cart-sidebar { position: static; height: auto; } }
     .product-card {
         background: white; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border); cursor: pointer; transition: 0.2s; position: relative;
     }

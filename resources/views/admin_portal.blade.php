@@ -115,11 +115,12 @@
             <div class="section-header">
                 <h3 class="section-title">Riwayat Jajan Anak (POS)</h3>
             </div>
-            <div style="height: 400px; overflow-y: auto;">
+            <div style="height: 420px; overflow-y: auto;">
                 <table class="sipandi-table">
                     <thead>
                         <tr>
-                            <th>Anak</th>
+                            <th>Tanggal &amp; Anak</th>
+                            <th>Rincian Item</th>
                             <th>Total (Rp)</th>
                             <th>Kasir</th>
                         </tr>
@@ -127,12 +128,20 @@
                     <tbody>
                         @forelse($posTransactions as $pt)
                         <tr>
-                            <td>{{ $pt->anakBinaan->nama }}</td>
-                            <td style="color: var(--danger); font-weight: 600;">- {{ number_format($pt->total_harga, 0, ',', '.') }}</td>
-                            <td>{{ $pt->kasir->name }}</td>
+                            <td>
+                                <strong>{{ $pt->anakBinaan->nama ?? '-' }}</strong><br>
+                                <small style="color: var(--text-muted);">{{ $pt->created_at->format('d/m/y H:i') }}</small>
+                            </td>
+                            <td style="font-size: 12px; color: var(--text-main);">
+                                @foreach($pt->details as $d)
+                                    {{ $d->jumlah }}x {{ $d->barang->nama ?? 'Barang' }}@if(!$loop->last), @endif
+                                @endforeach
+                            </td>
+                            <td style="color: var(--danger); font-weight: 600; white-space: nowrap;">- {{ number_format($pt->total_harga, 0, ',', '.') }}</td>
+                            <td>{{ $pt->kasir->name ?? '-' }}</td>
                         </tr>
                         @empty
-                        <tr><td colspan="3" style="text-align: center;">Belum ada riwayat kantin.</td></tr>
+                        <tr><td colspan="4" style="text-align: center;">Belum ada riwayat kantin.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -144,11 +153,12 @@
             <div class="section-header">
                 <h3 class="section-title">Riwayat Top-Up Selesai</h3>
             </div>
-            <div style="height: 400px; overflow-y: auto;">
+            <div style="height: 420px; overflow-y: auto;">
                 <table class="sipandi-table">
                     <thead>
                         <tr>
-                            <th>Anak</th>
+                            <th>Tanggal &amp; Anak</th>
+                            <th>Wali / Metode</th>
                             <th>Total (Rp)</th>
                             <th>Status</th>
                         </tr>
@@ -156,16 +166,66 @@
                     <tbody>
                         @forelse($history as $h)
                         <tr>
-                            <td>{{ $h->anakBinaan->nama }}</td>
-                            <td style="color: var(--success); font-weight: 600;">+ {{ number_format($h->nominal, 0, ',', '.') }}</td>
+                            <td>
+                                <strong>{{ $h->anakBinaan->nama ?? '-' }}</strong><br>
+                                <small style="color: var(--text-muted);">{{ $h->created_at->format('d/m/y H:i') }}</small>
+                            </td>
+                            <td style="font-size: 12px;">
+                                {{ $h->user->name ?? '-' }}<br>
+                                <small style="color: var(--text-muted);">{{ strtoupper($h->metode) }}</small>
+                            </td>
+                            <td style="color: var(--success); font-weight: 600; white-space: nowrap;">+ {{ number_format($h->nominal, 0, ',', '.') }}</td>
                             <td><span class="badge badge-{{ $h->status == 'approved' ? 'approved' : 'rejected' }}">{{ $h->status }}</span></td>
                         </tr>
                         @empty
-                        <tr><td colspan="3" style="text-align: center;">Belum ada riwayat top-up.</td></tr>
+                        <tr><td colspan="4" style="text-align: center;">Belum ada riwayat top-up.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
+
+    <!-- Daftar Anak Binaan Lengkap -->
+    <div class="sipandi-card">
+        <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+            <h3 class="section-title">Daftar Anak Binaan ({{ $anakList->count() }} Data)</h3>
+            <input type="text" id="anakSearch" class="form-input" placeholder="Cari nama atau NIK anak binaan..." style="max-width: 300px;" onkeyup="filterAnak()">
+        </div>
+        <div class="sipandi-table-wrapper" style="max-height: 460px; overflow-y: auto;">
+            <table class="sipandi-table" id="anakTable">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Anak Binaan</th>
+                        <th>NIK</th>
+                        <th>Blok / Alamat</th>
+                        <th>Saldo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($anakList as $idx => $anak)
+                    <tr class="anak-row">
+                        <td>{{ $idx + 1 }}</td>
+                        <td><strong>{{ $anak->nama }}</strong></td>
+                        <td><code>{{ $anak->nik }}</code></td>
+                        <td>{{ $anak->alamat }}</td>
+                        <td style="font-weight: 700; color: var(--primary); white-space: nowrap;">Rp {{ number_format($anak->saldo, 0, ',', '.') }}</td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
 @endsection
+
+@push('scripts')
+<script>
+    function filterAnak() {
+        const q = document.getElementById('anakSearch').value.toLowerCase();
+        document.querySelectorAll('#anakTable .anak-row').forEach(row => {
+            row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
+        });
+    }
+</script>
+@endpush

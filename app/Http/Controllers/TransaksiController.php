@@ -14,15 +14,29 @@ use Illuminate\Support\Facades\Auth;
 class TransaksiController extends Controller
 {
     // Portal Orang Tua
-    public function parentPortal()
+    public function parentPortal(Request $request)
     {
         $user = Auth::user();
-        $children = $user->children;
-        $myTransactions = Transaksi::where('user_id', $user->id)->latest()->get();
-        // Riwayat Jajan (POS)
-        $purchases = Pembelian::whereIn('anak_binaan_id', $children->pluck('id'))->with(['details.barang', 'anakBinaan'])->latest()->get();
-        
-        return view('parent_portal', compact('children', 'myTransactions', 'purchases', 'user'));
+        $children = $user->children()->orderBy('nama')->get();
+
+        $activeChildId = $request->query('anak_id');
+        $activeChild = $activeChildId
+            ? $children->firstWhere('id', (int) $activeChildId)
+            : $children->first();
+
+        if (!$activeChild) {
+            $activeChild = $children->first();
+        }
+
+        $myTransactions = $activeChild
+            ? Transaksi::where('anak_binaan_id', $activeChild->id)->with('user')->latest()->get()
+            : collect();
+
+        $purchases = $activeChild
+            ? Pembelian::where('anak_binaan_id', $activeChild->id)->with(['details.barang', 'anakBinaan', 'kasir'])->latest()->get()
+            : collect();
+
+        return view('parent_portal', compact('children', 'activeChild', 'myTransactions', 'purchases', 'user'));
     }
 
     public function storeParent(Request $request)
@@ -106,15 +120,18 @@ class TransaksiController extends Controller
     public function adminPortal()
     {
         $pending = Transaksi::where('status', 'pending')->with(['user', 'anakBinaan'])->latest()->get();
-        $history = Transaksi::where('status', '!=', 'pending')->with(['user', 'anakBinaan'])->latest()->limit(50)->get();
-        
-        // POS Data
-        $posTransactions = Pembelian::with(['anakBinaan', 'kasir', 'details'])->latest()->limit(50)->get();
-        
-        // Rekening Bank Bersama (Total Uang Real)
-        $totalBankBersama = AnakBinaan::sum('saldo');
+        $history = Transaksi::where('status', '!=', 'pending')->with(['user', 'anakBinaan'])->latest()->limit(100)->get();
 
-        return view('admin_portal', compact('pending', 'history', 'posTransactions', 'totalBankBersama'));
+        // POS Data dengan detail barang
+        $posTransactions = Pembelian::with(['anakBinaan', 'kasir', 'details.barang'])->latest()->limit(100)->get();
+
+        // Daftar Anak Binaan lengkap
+        $anakList = AnakBinaan::orderBy('nama')->get();
+
+        // Rekening Bank Bersama (Total Uang Real)
+        $totalBankBersama = $anakList->sum('saldo');
+
+        return view('admin_portal', compact('pending', 'history', 'posTransactions', 'anakList', 'totalBankBersama'));
     }
 
     public function approve(Transaksi $transaksi)
