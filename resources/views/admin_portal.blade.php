@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Executive Dashboard - Admin Sipandi')
+@section('title', 'Panel Admin - Sipandi')
 
 @push('styles')
 <style>
@@ -42,7 +42,7 @@
     <!-- Mega Stat Card -->
     <div class="stat-hero">
         <div>
-            <div class="hero-stat-title">Real-Time Dana Rekening Bersama</div>
+            <div class="hero-stat-title">Total Dana Rekening Bersama</div>
             <div class="hero-stat-value">Rp {{ number_format($totalBankBersama, 0, ',', '.') }}</div>
             <p style="margin-top: 10px; font-size: 14px; opacity: 0.8;">Total gabungan dari uang tunai/bank yang merupakan hak {{ \App\Models\AnakBinaan::count() }} Anak Binaan.</p>
         </div>
@@ -70,7 +70,7 @@
                         <th>Via</th>
                         <th>Nominal</th>
                         <th>Bukti</th>
-                        <th>Aksi Otoritas</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>

@@ -52,7 +52,7 @@
         </form>
 
         <div class="auth-footer">
-            Belum punya akun Organisasi? <a href="{{ route('register') }}">Daftar Wali</a>
+            Belum punya akun Wali? <a href="{{ route('register') }}">Daftar Wali</a>
         </div>
 
         <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border);">

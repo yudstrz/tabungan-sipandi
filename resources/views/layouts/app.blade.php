@@ -290,12 +290,11 @@
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-text">
-                &copy; {{ date('Y') }} Tabungan Anak Binaan Sipandi. Hak Cipta Dilindungi.
+                &copy; {{ date('Y') }} Tabungan Anak Binaan SIPANDI — LPKA Kelas II Bandung.
             </div>
             <div class="footer-links">
-                <a href="#">Pusat Bantuan</a>
-                <a href="#">Kebijakan Privasi</a>
-                <a href="#">Syarat & Ketentuan</a>
+                <a href="{{ url('/') }}">Penjelasan</a>
+                <a href="{{ route('demo.index') }}">Demo</a>
             </div>
         </div>
     </footer>
