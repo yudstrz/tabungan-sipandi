@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Sipandi - Tabungan Anak Binaan')</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-kemenimipas.png') }}">
     <!-- Modern Typography -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -234,11 +235,8 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="{{ url('/') }}" class="nav-brand">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21ZM12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23Z" fill="var(--primary)"/>
-                    <path d="M12 16.5C14.4853 16.5 16.5 14.4853 16.5 12C16.5 9.51472 14.4853 7.5 12 7.5C9.51472 7.5 7.5 9.51472 7.5 12C7.5 14.4853 9.51472 16.5 12 16.5Z" fill="var(--primary)"/>
-                </svg>
-                Sipandi
+                <img src="{{ asset('images/logo-kemenimipas.png') }}" alt="Logo Kementerian Imigrasi dan Pemasyarakatan RI" width="34" height="34" style="object-fit: contain; display: block;">
+                <span>Sipandi</span>
             </a>
 
             <div class="nav-menu">
