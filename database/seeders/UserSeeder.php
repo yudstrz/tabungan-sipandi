@@ -39,7 +39,7 @@ class UserSeeder extends Seeder
         $anak1 = \App\Models\AnakBinaan::create([
             'nama' => 'Anak Binaan 1',
             'nik' => '3210000000000001',
-            'alamat' => 'Panti Asuhan Karawang',
+            'alamat' => 'LPKA Kelas II Bandung',
             'saldo' => 500000.00,
         ]);
 

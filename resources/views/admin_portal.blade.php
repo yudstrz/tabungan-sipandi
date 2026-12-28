@@ -11,12 +11,11 @@
     .admin-subtitle { color: var(--text-muted); font-size: 15px; margin-top: 5px; }
 
     .stat-hero {
-        background: linear-gradient(135deg, var(--primary), #004494);
+        background: var(--dark);
         color: white;
-        padding: 40px;
+        padding: 32px;
         border-radius: var(--radius-2xl);
-        margin-bottom: 30px;
-        box-shadow: 0 15px 35px rgba(0,123,255,0.2);
+        margin-bottom: 28px;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -36,8 +35,8 @@
 
 @section('content')
     <div class="admin-header">
-        <h2 class="admin-title">Panel Otoritas Admin</h2>
-        <p class="admin-subtitle">Pantau arus kas masuk dan validasi setiap setoran ke rekening bank utama.</p>
+        <h2 class="admin-title">Panel Admin</h2>
+        <p class="admin-subtitle">Pantau dana masuk dan setujui setoran ke rekening bank utama.</p>
     </div>
 
     <!-- Mega Stat Card -->
@@ -92,17 +91,17 @@
                         <td>
                             <div style="display: flex;">
                                 <form action="{{ route('admin.approve', $t->id) }}" method="POST">
-                                    @csrf <button class="action-btn btn-acc">✔ ACC</button>
+                                    @csrf <button class="action-btn btn-acc">Setujui</button>
                                 </form>
                                 <form action="{{ route('admin.reject', $t->id) }}" method="POST">
-                                    @csrf <button class="action-btn btn-reject">✖ Tolak</button>
+                                    @csrf <button class="action-btn btn-reject">Tolak</button>
                                 </form>
                             </div>
                         </td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="7" style="text-align: center; color: #888; padding: 30px;">Semua transaksi sudah diproses. Panti aman terkendali! 🎉</td>
+                        <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 30px;">Tidak ada transaksi yang menunggu persetujuan.</td>
                     </tr>
                     @endforelse
                 </tbody>

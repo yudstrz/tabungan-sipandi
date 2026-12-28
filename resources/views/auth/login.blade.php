@@ -57,6 +57,32 @@
         <div class="auth-footer">
             Belum punya akun Organisasi? <a href="{{ route('register') }}">Daftar Wali</a>
         </div>
+
+        <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border);">
+            <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--primary); margin-bottom: 10px; text-align: center;">
+                Akses Demo Cepat (Password: password123)
+            </div>
+            <div style="display: grid; gap: 8px;">
+                <form action="{{ route('demo.login', 'admin') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn-primary-outline" style="width: 100%; padding: 9px 12px; font-size: 13px; border-radius: 8px; cursor: pointer;">
+                        Demo Admin (admin@sipandi.com)
+                    </button>
+                </form>
+                <form action="{{ route('demo.login', 'kasir') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn-primary-outline" style="width: 100%; padding: 9px 12px; font-size: 13px; border-radius: 8px; cursor: pointer;">
+                        Demo Kasir POS (kasir@sipandi.com)
+                    </button>
+                </form>
+                <form action="{{ route('demo.login', 'ortu') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn-primary-outline" style="width: 100%; padding: 9px 12px; font-size: 13px; border-radius: 8px; cursor: pointer;">
+                        Demo Wali (ortu@sipandi.com)
+                    </button>
+                </form>
+            </div>
+        </div>
     </div>
 </div>
 @endsection

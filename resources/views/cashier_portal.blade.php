@@ -29,7 +29,9 @@
     .product-info { padding: 15px; }
     .p-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 5px; line-height: 1.3; }
     .p-price { font-size: 15px; font-weight: 800; color: var(--primary); }
-    .p-stock { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; box-shadow: var(--shadow-sm); }
+    .p-stock { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.95); padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; box-shadow: var(--shadow-sm); }
+    .p-stock.is-low { color: var(--danger); }
+    .p-stock.is-ok { color: var(--success); }
     
     /* Cart Sidebar */
     .cart-sidebar { background: white; border-radius: var(--radius-xl); border: 1px solid var(--border); display: flex; flex-direction: column; height: calc(100vh - 180px); position: sticky; top: 90px; }
@@ -55,16 +57,16 @@
 @section('content')
     <div class="cashier-header">
         <div class="welcome-text">
-            <h2>Sistem POS & Kasir Terpadu</h2>
-            <p>Kelola penjualan kantin, tambah stok barang, dan proses setoran tunai anak binaan.</p>
+            <h2>Kasir Koperasi (POS)</h2>
+            <p>Catat belanja kantin, atur stok barang, dan terima setoran tunai anak binaan.</p>
         </div>
     </div>
 
     <!-- TABS -->
     <div class="nav-tabs">
-        <button class="nav-tab active" onclick="switchTab('pos')">🛒 Mesin Kasir (POS)</button>
-        <button class="nav-tab" onclick="switchTab('barang')">📦 Kelola Barang</button>
-        <button class="nav-tab" onclick="switchTab('setoran')">💵 Rekam Setoran Tunai</button>
+        <button class="nav-tab active" onclick="switchTab('pos')">Mesin Kasir (POS)</button>
+        <button class="nav-tab" onclick="switchTab('barang')">Kelola Barang</button>
+        <button class="nav-tab" onclick="switchTab('setoran')">Setoran Tunai</button>
     </div>
 
     <!-- TAB 1: POS SYSTEM -->
@@ -72,11 +74,11 @@
         <div class="pos-layout">
             <!-- Left: Product Grid -->
             <div>
-                <input type="text" id="productSearch" onkeyup="filterProducts()" class="form-input" placeholder="🔍 Cari nama barang/jajanan..." style="margin-bottom: 20px;">
+                <input type="text" id="productSearch" onkeyup="filterProducts()" class="form-input" placeholder="Cari nama barang atau jajanan..." style="margin-bottom: 20px;">
                 <div class="product-grid" id="productGrid">
                     @forelse($barangs as $b)
                         <div class="product-card" data-id="{{ $b->id }}" data-name="{{ $b->nama }}" data-price="{{ $b->harga }}" data-stock="{{ $b->stok }}" onclick="addToCart(this)">
-                            <div class="p-stock" style="{{ $b->stok < 5 ? 'color: red;' : 'color: green;' }}">Sisa: {{ $b->stok }}</div>
+                            <div class="p-stock {{ $b->stok < 5 ? 'is-low' : 'is-ok' }}">Sisa: {{ $b->stok }}</div>
                             @if($b->gambar)
                                 <img src="{{ $b->gambar }}" alt="{{ $b->nama }}" class="product-img">
                             @else
@@ -148,7 +150,7 @@
                             <td><strong>{{ $b->nama }}</strong></td>
                             <td style="color:var(--primary); font-weight:700;">{{ number_format($b->harga, 0, ',', '.') }}</td>
                             <td>
-                                <span class="badge" style="{{ $b->stok < 10 ? 'background:#fce8e8;color:#c82333;' : 'background:#e6f6ee;color:#1e7e34;' }}">{{ $b->stok }} item</span>
+                                <span class="badge {{ $b->stok < 10 ? 'badge-rejected' : 'badge-approved' }}">{{ $b->stok }} item</span>
                             </td>
                             <td>
                                 <form action="{{ route('kasir.barang.destroy', $b->id) }}" method="POST" style="display:inline;">

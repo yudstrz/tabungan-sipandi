@@ -42,6 +42,15 @@ return [
             'synchronous' => null,
         ],
 
+        'libsql' => [
+            'driver' => 'libsql',
+            'url' => env('TURSO_DATABASE_URL', env('DB_URL')),
+            'auth_token' => env('TURSO_AUTH_TOKEN'),
+            'database' => env('TURSO_DATABASE_URL', env('DB_DATABASE', 'libsql')),
+            'prefix' => '',
+            'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
+        ],
+
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DB_URL'),

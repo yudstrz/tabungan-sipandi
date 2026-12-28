@@ -1,194 +1,354 @@
 @extends('layouts.app')
 
-@section('title', 'Sipandi - Digitalisasi Tabungan Anak Binaan Terintegrasi')
+@section('title', 'Sipandi - Sistem Tabungan Anak Binaan LPKA II Bandung')
 
 @push('styles')
 <style>
-    .hero-section {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 50px;
-        margin-top: 40px;
+    .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 40px;
+        align-items: start;
+        padding: 24px 0 48px;
+        border-bottom: 1px solid var(--border);
     }
-    .hero-content {
-        flex: 1;
-        max-width: 600px;
-    }
-    .hero-title {
-        font-size: 48px;
-        font-weight: 800;
-        letter-spacing: -1.5px;
-        margin-bottom: 20px;
-        color: var(--dark);
-    }
-    .hero-title span {
+    .eyebrow {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
         color: var(--primary);
+        margin-bottom: 12px;
     }
-    .hero-subtitle {
-        font-size: 18px;
+    .hero h1 {
+        font-size: 40px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        line-height: 1.15;
+        color: var(--dark);
+        margin-bottom: 16px;
+    }
+    .hero p {
+        font-size: 16px;
         color: var(--text-muted);
-        margin-bottom: 40px;
-        line-height: 1.6;
+        line-height: 1.65;
+        margin-bottom: 24px;
+        max-width: 580px;
     }
     .hero-actions {
         display: flex;
-        gap: 15px;
+        flex-wrap: wrap;
+        gap: 12px;
     }
-    .hero-btn {
-        padding: 16px 32px;
-        font-size: 16px;
+    .btn-solid {
+        background: var(--primary);
+        color: white !important;
+        padding: 12px 22px;
+        border-radius: var(--radius-md);
+        font-weight: 700;
+        font-size: 14px;
     }
-    .hero-image {
-        flex: 1;
+    .btn-solid:hover { background: var(--primary-hover); }
+    .btn-outline {
+        background: white;
+        color: var(--dark) !important;
+        border: 1px solid var(--border);
+        padding: 12px 22px;
+        border-radius: var(--radius-md);
+        font-weight: 600;
+        font-size: 14px;
+    }
+    .btn-outline:hover { background: var(--light); }
+
+    .fact-panel {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: 24px;
+    }
+    .fact-panel h2 {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 14px;
+        color: var(--dark);
+    }
+    .fact-list {
+        display: grid;
+        gap: 12px;
+    }
+    .fact-row {
         display: flex;
-        justify-content: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+    }
+    .fact-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .fact-row span { color: var(--text-muted); }
+    .fact-row strong { color: var(--dark); text-align: right; }
+
+    .section-block {
+        padding: 48px 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+        margin-bottom: 24px;
+        max-width: 680px;
+    }
+    .section-head h2 { font-size: 26px; margin-bottom: 8px; }
+    .section-head p { font-size: 15px; color: var(--text-muted); }
+
+    .compare-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+    .compare-box {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: 24px;
+    }
+    .compare-box.is-problem { border-top: 3px solid var(--danger); }
+    .compare-box.is-solution { border-top: 3px solid var(--success); }
+    .compare-box h3 { font-size: 17px; margin-bottom: 14px; }
+    .compare-box ul { display: grid; gap: 10px; }
+    .compare-box li {
+        font-size: 14px;
+        color: var(--text-main);
+        padding-left: 16px;
         position: relative;
     }
-    .hero-image svg {
-        width: 100%;
-        max-width: 500px;
-        filter: drop-shadow(0 20px 30px rgba(0,123,255,0.15));
-    }
-
-    /* Portal Access Cards */
-    .features-section {
-        margin-top: 100px;
-        margin-bottom: 50px;
-    }
-    .section-heading {
-        text-align: center;
-        font-size: 28px;
-        font-weight: 800;
-        margin-bottom: 50px;
-    }
-    .feature-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 30px;
-    }
-    .feature-card {
-        padding: 30px;
-        border-radius: var(--radius-2xl);
-        background: white;
-        box-shadow: var(--shadow-md);
-        border: 1px solid var(--border);
-        transition: transform 0.3s, box-shadow 0.3s;
-        text-align: center;
-    }
-    .feature-card:hover {
-        transform: translateY(-5px);
-        box-shadow: var(--shadow-float);
-    }
-    .feature-icon {
-        width: 70px;
-        height: 70px;
+    .compare-box li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 9px;
+        width: 6px;
+        height: 6px;
         border-radius: 50%;
-        background: var(--primary-light);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto 20px;
+        background: var(--text-muted);
     }
-    .feature-icon svg {
-        width: 32px;
-        height: 32px;
-        fill: var(--primary);
+    .compare-box.is-problem li::before { background: var(--danger); }
+    .compare-box.is-solution li::before { background: var(--success); }
+
+    .flow-list {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
     }
-    .feature-card h3 {
-        font-size: 20px;
-        margin-bottom: 12px;
+    .flow-item {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 18px 16px;
     }
-    .feature-card p {
+    .flow-step-num {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 6px;
+    }
+    .flow-item h4 { font-size: 15px; margin-bottom: 6px; }
+    .flow-item p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    .role-table {
+        width: 100%;
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        border-collapse: collapse;
+    }
+    .role-table th, .role-table td {
+        padding: 16px 20px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
         font-size: 14px;
+    }
+    .role-table th {
+        background: var(--light);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
         color: var(--text-muted);
     }
+    .role-table tr:last-child td { border-bottom: none; }
+
+    .demo-cta {
+        margin-top: 48px;
+        background: var(--dark);
+        color: white;
+        border-radius: var(--radius-xl);
+        padding: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+    }
+    .demo-cta h2 { color: white; font-size: 22px; margin-bottom: 6px; }
+    .demo-cta p { color: #cbd5e1; font-size: 14px; max-width: 580px; }
+    .btn-cta-light {
+        background: white;
+        color: var(--dark) !important;
+        padding: 12px 22px;
+        border-radius: var(--radius-md);
+        font-weight: 700;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+    .btn-cta-light:hover { background: #e2e8f0; }
 
     @media (max-width: 900px) {
-        .hero-section { flex-direction: column; text-align: center; }
-        .hero-actions { justify-content: center; }
+        .hero, .compare-grid, .flow-list { grid-template-columns: 1fr; }
+        .hero h1 { font-size: 32px; }
+        .demo-cta { flex-direction: column; align-items: flex-start; }
     }
 </style>
 @endpush
 
 @section('content')
-    <div class="hero-section">
-        <div class="hero-content">
-            <h1 class="hero-title">Ekosistem Keuangan <span>Anak Binaan</span> Terpadu</h1>
-            <p class="hero-subtitle">
-                Platform digital untuk memudahkan Orang Tua mengirimkan uang saku secara transparan, aman, dan langsung terpantau oleh Admin Pusat & sistem Kasir Pos di lapangan.
+    <section class="hero">
+        <div>
+            <span class="eyebrow">Bagian 1 / Studi Kasus LPKA Kelas II Bandung</span>
+            <h1>Tabungan SIPANDI untuk Pengelolaan Dana Anak Binaan</h1>
+            <p>
+                Aplikasi web untuk mencatat tabungan, kiriman uang saku dari orang tua/wali, dan transaksi belanja koperasi anak binaan di LPKA Kelas II Bandung secara tercatat dan mudah diaudit.
             </p>
             <div class="hero-actions">
-                @guest
-                    <a href="{{ route('register') }}" class="btn-primary hero-btn">Daftar Sebagai Wali</a>
-                    <a href="{{ route('login') }}" class="btn-primary-outline hero-btn">Masuk Portal</a>
-                @else
-                    @if(Auth::user()->role === 'admin')
-                        <a href="{{ route('admin.portal') }}" class="btn-primary hero-btn">Buka Panel Admin</a>
-                    @elseif(Auth::user()->role === 'kasir')
-                        <a href="{{ route('cashier.portal') }}" class="btn-primary hero-btn">Buka Kasir POS</a>
-                    @else
-                        <a href="{{ route('parent.portal') }}" class="btn-primary hero-btn">Buka Portal Wali</a>
-                    @endif
-                @endguest
+                <a href="{{ route('demo.index') }}" class="btn-solid">Buka Demo Aplikasi</a>
+                <a href="#alur-sistem" class="btn-outline">Lihat Alur Sistem</a>
             </div>
         </div>
-        <div class="hero-image">
-            <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="primary-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#0056b3" />
-                        <stop offset="100%" stop-color="#007bff" />
-                    </linearGradient>
-                </defs>
-                <circle cx="250" cy="250" r="250" fill="var(--primary-light)"/>
-                <!-- Decorative Abstract Dashboard Illustration -->
-                <rect x="100" y="150" width="300" height="200" rx="20" fill="white" />
-                <rect x="100" y="150" width="300" height="40" rx="20" fill="var(--light)" />
-                <circle cx="120" cy="170" r="6" fill="#ff5f56" />
-                <circle cx="140" cy="170" r="6" fill="#ffbd2e" />
-                <circle cx="160" cy="170" r="6" fill="#27c93f" />
-                <rect x="130" y="210" width="100" height="15" rx="7.5" fill="var(--border)" />
-                <rect x="130" y="240" width="240" height="10" rx="5" fill="#f1f5f9" />
-                <rect x="130" y="260" width="180" height="10" rx="5" fill="#f1f5f9" />
-                <rect x="130" y="280" width="200" height="10" rx="5" fill="#f1f5f9" />
-                
-                <!-- Floating Graph Element -->
-                <rect x="250" y="100" width="180" height="120" rx="15" fill="url(#primary-gradient)" />
-                <path d="M 270 190 Q 290 150 310 170 T 350 140 T 400 130" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="270" cy="190" r="5" fill="white" />
-                <circle cx="310" cy="170" r="5" fill="white" />
-                <circle cx="350" cy="140" r="5" fill="white" />
-                <circle cx="400" cy="130" r="5" fill="white" />
-            </svg>
-        </div>
-    </div>
 
-    <!-- Features Section -->
-    <div class="features-section">
-        <h2 class="section-heading">Arsitektur Multi-Peran</h2>
-        <div class="feature-grid">
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        <aside class="fact-panel">
+            <h2>Ringkasan Sistem</h2>
+            <div class="fact-list">
+                <div class="fact-row">
+                    <span>Instansi</span>
+                    <strong>LPKA Kelas II Bandung</strong>
                 </div>
-                <h3>Orang Tua / Wali</h3>
-                <p>Transfer saku anak dengan cepat. Kirim via Bank atau titipkan uang tunai yang tercatat langsung di sistem riwayat.</p>
+                <div class="fact-row">
+                    <span>Alamat</span>
+                    <strong>Jl. Pacuan Kuda No. 3, Sukamiskin</strong>
+                </div>
+                <div class="fact-row">
+                    <span>Peran Pengguna</span>
+                    <strong>Admin, Kasir Koperasi, Orang Tua/Wali</strong>
+                </div>
+                <div class="fact-row">
+                    <span>Basis Data</span>
+                    <strong>Turso (libSQL) + Laravel 11</strong>
+                </div>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4V8h16v10zM12 10H6v2h6v-2zm0 3H6v2h6v-2zm8-6H4V6h16v1z"/></svg>
-                </div>
-                <h3>Sistem Kasir POS</h3>
-                <p>Pengecekan sisa saldo harian anak dalam satu detik dan penerimaan uang cash on-the-spot di lapangan.</p>
+        </aside>
+    </section>
+
+    <section class="section-block">
+        <div class="section-head">
+            <h2>Latar Belakang Masalah dan Solusi</h2>
+            <p>Pencatatan manual di lapangan menimbulkan selisih dan keterlambatan informasi. Sistem ini menggantinya dengan alur digital yang jelas.</p>
+        </div>
+
+        <div class="compare-grid">
+            <div class="compare-box is-problem">
+                <h3>Masalah Sebelumnya (Manual)</h3>
+                <ul>
+                    <li>Validasi kiriman uang dari orang tua lambat karena pengecekan bukti masih manual.</li>
+                    <li>Pencatatan saldo dan pengeluaran harian rentan salah hitung.</li>
+                    <li>Pembelian di koperasi belum langsung mengurangi saldo anak dan stok barang.</li>
+                    <li>Orang tua tidak bisa mengecek sisa saldo dan rincian belanja anak secara langsung.</li>
+                </ul>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 6h2v2h-2V7zm0 4h2v8h-2v-8z"/></svg>
-                </div>
-                <h3>Otoritas Admin</h3>
-                <p>Validasi dan Acc setiap transaksi masuk secara terpusat. Jamin keamanan uang anak tanpa ada selisih.</p>
+
+            <div class="compare-box is-solution">
+                <h3>Solusi di Tabungan SIPANDI</h3>
+                <ul>
+                    <li>Admin menyetujui atau menolak transaksi top-up dalam satu antrean terpusat.</li>
+                    <li>Kasir memproses belanja koperasi lewat POS; saldo anak dan stok barang terpotong otomatis.</li>
+                    <li>Wali menautkan akun memakai 16 digit NIK anak untuk memantau saldo kapan saja.</li>
+                    <li>Seluruh transaksi masuk dan belanja tercatat dengan waktu dan bukti yang jelas.</li>
+                </ul>
             </div>
         </div>
-    </div>
+    </section>
+
+    <section class="section-block" id="alur-sistem">
+        <div class="section-head">
+            <h2>Alur Kerja Sistem</h2>
+            <p>Lima tahap dari pendaftaran wali hingga pencatatan belanja harian di koperasi.</p>
+        </div>
+
+        <div class="flow-list">
+            <div class="flow-item">
+                <div class="flow-step-num">Langkah 01</div>
+                <h4>Tautkan NIK</h4>
+                <p>Orang tua mendaftar atau masuk, lalu menautkan akun ke 16 digit NIK anak binaan.</p>
+            </div>
+            <div class="flow-item">
+                <div class="flow-step-num">Langkah 02</div>
+                <h4>Kirim Dana</h4>
+                <p>Wali mengirim bukti transfer bank melalui portal wali atau menyetor tunai ke kasir.</p>
+            </div>
+            <div class="flow-item">
+                <div class="flow-step-num">Langkah 03</div>
+                <h4>Validasi Admin</h4>
+                <p>Admin memeriksa bukti setoran dan menyetujui transaksi agar saldo anak bertambah.</p>
+            </div>
+            <div class="flow-item">
+                <div class="flow-step-num">Langkah 04</div>
+                <h4>Belanja POS</h4>
+                <p>Kasir memilih anak dan barang belanja; saldo anak dan stok barang berkurang otomatis.</p>
+            </div>
+            <div class="flow-item">
+                <div class="flow-step-num">Langkah 05</div>
+                <h4>Pantau Riwayat</h4>
+                <p>Wali melihat sisa saldo terbaru dan rincian item belanja harian dari portal wali.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block" style="border-bottom: none; padding-bottom: 0;">
+        <div class="section-head">
+            <h2>Pembagian Hak Akses</h2>
+            <p>Setiap peran hanya mengakses menu yang sesuai dengan tugasnya.</p>
+        </div>
+
+        <table class="role-table">
+            <thead>
+                <tr>
+                    <th>Peran</th>
+                    <th>Tugas Utama</th>
+                    <th>Akses Portal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Admin</strong></td>
+                    <td>Memantau total dana gabungan seluruh anak binaan dan menyetujui/menolak setoran masuk.</td>
+                    <td>Panel Admin (<code>/admin</code>)</td>
+                </tr>
+                <tr>
+                    <td><strong>Kasir Koperasi</strong></td>
+                    <td>Melayani transaksi belanja anak di kantin (POS), mengelola stok barang, dan mencatat setoran tunai.</td>
+                    <td>Kasir POS (<code>/cashier</code>)</td>
+                </tr>
+                <tr>
+                    <td><strong>Orang Tua / Wali</strong></td>
+                    <td>Mengirim bukti top-up, beralih antar anak binaan (jika lebih dari satu), dan melihat riwayat belanja.</td>
+                    <td>Portal Wali (<code>/parent</code>)</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="demo-cta">
+        <div>
+            <h2>Bagian 2: Uji Coba Aplikasi (Demo)</h2>
+            <p>Masuk ke halaman demo untuk mencoba seluruh portal (Admin, Kasir, dan Orang Tua) menggunakan akun demo yang sudah disiapkan.</p>
+        </div>
+        <a href="{{ route('demo.index') }}" class="btn-cta-light">Buka Halaman Demo</a>
+    </section>
 @endsection

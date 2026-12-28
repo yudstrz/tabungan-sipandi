@@ -115,7 +115,7 @@
                     @forelse($purchases->take(5) as $purchase)
                         <div class="transaction-item">
                             <div class="t-left">
-                                <div class="t-icon out">🛒</div>
+                                <div class="t-icon out">-</div>
                                 <div class="t-info">
                                     <h4>Belanja Kantin (POS)</h4>
                                     <p>{{ $purchase->created_at->format('d M Y, H:i') }} • {{ $purchase->details->sum('jumlah') }} Barang</p>
@@ -132,7 +132,7 @@
                     @foreach($myTransactions->take(3) as $trx)
                         <div class="transaction-item">
                             <div class="t-left">
-                                <div class="t-icon in">💰</div>
+                                <div class="t-icon in">+</div>
                                 <div class="t-info">
                                     <h4>Setor Tabungan ({{ ucfirst($trx->metode) }})</h4>
                                     <p>{{ $trx->created_at->format('d M Y, H:i') }} • Status: <span class="badge badge-{{ $trx->status == 'approved' ? 'approved' : ($trx->status == 'pending' ? 'pending' : 'rejected') }}">{{ $trx->status }}</span></p>
@@ -153,11 +153,11 @@
                 </div>
 
                 <div class="bank-warning">
-                    <h4>PENTING: Rekening Resmi Yayasan Sipandi</h4>
+                    <h4>PENTING: Rekening Resmi Tabungan SIPANDI LPKA</h4>
                     <p>
-                        Jika memilih metode <strong>Transfer Bank</strong>, mohon transfer SECARA EKSKLUSIF ke:<br>
+                        Jika memilih metode <strong>Transfer Bank</strong>, mohon transfer ke rekening resmi berikut:<br>
                         <strong>Bank BRI: 0123-456-7890123</strong><br>
-                        <strong>A/N: Yayasan Kesejahteraan Sipandi</strong><br>
+                        <strong>A/N: Koperasi &amp; Tabungan SIPANDI LPKA</strong><br>
                         <em>Abaikan permintaan transfer ke rekening selain yang tertera di atas untuk menghindari penipuan.</em>
                     </p>
                 </div>
@@ -175,7 +175,7 @@
                         <label class="form-label">Metode Pembayaran</label>
                         <select name="metode" class="form-input" required>
                             <option value="transfer">Transfer Bank Resmi Sipandi</option>
-                            <option value="tunai">Tunai ke Kasir Panti</option>
+                            <option value="tunai">Tunai ke Kasir LPKA</option>
                         </select>
                     </div>
 

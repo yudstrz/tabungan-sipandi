@@ -3,11 +3,17 @@
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DemoController;
 use Illuminate\Support\Facades\Route;
 
+// Bagian 1: Penjelasan, Latar Belakang, Masalah, Solusi & Alur
 Route::get('/', function () {
     return view('welcome');
-});
+})->name('home');
+
+// Bagian 2: Hub Demo & Login Instan
+Route::get('demo', [DemoController::class, 'index'])->name('demo.index');
+Route::post('demo/login/{role}', [DemoController::class, 'loginAs'])->name('demo.login');
 
 // Autentikasi
 Route::get('login', [AuthController::class, 'showLogin'])->name('login');

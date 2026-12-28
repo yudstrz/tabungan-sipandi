@@ -7,31 +7,31 @@
     <!-- Modern Typography -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* Modern CSS Variables */
+        /* Design Tokens */
         :root {
-            --primary: #007bff;
-            --primary-hover: #0056b3;
-            --primary-light: #e6f2ff;
-            --secondary: #6c757d;
-            --success: #28a745;
-            --danger: #dc3545;
-            --warning: #ffc107;
-            --dark: #343a40;
-            --light: #f8f9fa;
-            --bg-body: #f4f7f6;
-            --text-main: #333333;
-            --text-muted: #6e7681;
-            
+            --primary: #0d6efd;
+            --primary-hover: #0a58ca;
+            --primary-light: #eff6ff;
+            --secondary: #475569;
+            --success: #15803d;
+            --danger: #b91c1c;
+            --warning: #b45309;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --bg-body: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+
             --border: #e2e8f0;
-            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            --shadow-float: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            
+            --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08);
+            --shadow-float: 0 12px 24px -6px rgba(15, 23, 42, 0.12);
+
             --radius-md: 8px;
-            --radius-lg: 12px;
-            --radius-xl: 16px;
-            --radius-2xl: 24px;
+            --radius-lg: 10px;
+            --radius-xl: 12px;
+            --radius-2xl: 16px;
         }
 
         /* Global Reset & Base Styles */
@@ -45,6 +45,11 @@
             flex-direction: column;
             min-height: 100vh;
             -webkit-font-smoothing: antialiased;
+        }
+
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
         }
         
         a { text-decoration: none; color: var(--primary); transition: color 0.2s; }
@@ -218,9 +223,10 @@
         .badge-approved { background-color: #e6f6ee; color: #1e7e34; }
         .badge-rejected { background-color: #fce8e8; color: #c82333; }
 
-        /* Custom Injections per page */
-        @stack('styles')
     </style>
+
+    <!-- Custom Injections per page -->
+    @stack('styles')
 </head>
 <body>
 
@@ -236,6 +242,9 @@
             </a>
 
             <div class="nav-menu">
+                <a href="{{ url('/') }}" class="nav-link" style="font-weight: 500;">Penjelasan</a>
+                <a href="{{ route('demo.index') }}" class="nav-link" style="font-weight: 600; color: var(--primary);">Demo Aplikasi</a>
+
                 @guest
                     <a href="{{ route('login') }}" class="nav-link" style="font-weight: 600;">Masuk</a>
                     <a href="{{ route('register') }}" class="btn-primary">Daftar Akun Baru</a>
