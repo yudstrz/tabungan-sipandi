@@ -56,7 +56,7 @@
     </div>
 
     <!-- Action Section -->
-    <div class="sipandi-card" style="margin-bottom: 30px; border-left: 5px solid var(--warning);">
+    <div class="sipandi-card" style="margin-bottom: 30px;">
         <div class="section-header">
             <h3 class="section-title">Antrean Validasi Top-Up <span class="badge badge-pending">{{ $pending->count() }} Menunggu</span></h3>
         </div>

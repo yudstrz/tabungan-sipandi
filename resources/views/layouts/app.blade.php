@@ -196,8 +196,8 @@
         }
         
         /* Alerts */
-        .alert-success { background: #d4edda; color: #155724; border-left: 4px solid var(--success); padding: 15px 20px; border-radius: var(--radius-md); margin-bottom: 25px; font-size: 14px; font-weight: 500; }
-        .alert-error { background: #f8d7da; color: #721c24; border-left: 4px solid var(--danger); padding: 15px 20px; border-radius: var(--radius-md); margin-bottom: 25px; font-size: 14px; font-weight: 500; }
+        .alert-success { background: #ecfdf5; color: #166534; border: 1px solid #bbf7d0; padding: 14px 18px; border-radius: var(--radius-md); margin-bottom: 24px; font-size: 14px; font-weight: 500; }
+        .alert-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; padding: 14px 18px; border-radius: var(--radius-md); margin-bottom: 24px; font-size: 14px; font-weight: 500; }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }

@@ -45,7 +45,7 @@
     .t-amount.out { color: #c82333; }
 
     .bank-warning {
-        background: #ebf5ff; border: 1px solid #b8daff; border-left: 4px solid var(--primary);
+        background: #eff6ff; border: 1px solid #bfdbfe;
         padding: 15px; border-radius: var(--radius-md); margin-bottom: 20px;
     }
     .bank-warning h4 { color: #004085; font-size: 14px; margin-bottom: 5px; }

@@ -111,8 +111,6 @@
         border-radius: var(--radius-xl);
         padding: 24px;
     }
-    .compare-box.is-problem { border-top: 3px solid var(--danger); }
-    .compare-box.is-solution { border-top: 3px solid var(--success); }
     .compare-box h3 { font-size: 17px; margin-bottom: 14px; }
     .compare-box ul { display: grid; gap: 10px; }
     .compare-box li {

@@ -184,8 +184,7 @@
             background: white;
             border-radius: 12px;
             padding: 20px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            border-left: 4px solid var(--primary);
+            border: 1px solid #e2e8f0;
         }
 
         .card-header {
