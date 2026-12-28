@@ -42,6 +42,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('admin', [TransaksiController::class, 'adminPortal'])->name('admin.portal');
     Route::post('admin/approve/{transaksi}', [TransaksiController::class, 'approve'])->name('admin.approve');
     Route::post('admin/reject/{transaksi}', [TransaksiController::class, 'reject'])->name('admin.reject');
+    Route::post('admin/deposit/manual', [TransaksiController::class, 'storeManualDeposit'])->name('admin.deposit.manual');
+    Route::post('admin/anak', [TransaksiController::class, 'storeAnak'])->name('admin.anak.store');
+    Route::put('admin/anak/{anak}', [TransaksiController::class, 'updateAnak'])->name('admin.anak.update');
+    Route::delete('admin/anak/{anak}', [TransaksiController::class, 'destroyAnak'])->name('admin.anak.destroy');
 });
 
 Route::get('members', [RegisterController::class, 'index'])->name('members.index');

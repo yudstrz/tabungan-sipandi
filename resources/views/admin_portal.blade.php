@@ -55,6 +55,56 @@
         </div>
     </div>
 
+    <!-- Input Setoran Manual di Kantor -->
+    <div class="sipandi-card" style="margin-bottom: 28px;">
+        <div class="section-header">
+            <h3 class="section-title">Input Setoran Manual di Kantor</h3>
+        </div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
+            Gunakan form ini jika orang tua/wali menyerahkan uang langsung di kantor LPKA tanpa transfer bank.
+        </p>
+        <form action="{{ route('admin.deposit.manual') }}" method="POST">
+            @csrf
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; align-items: end;">
+                <div>
+                    <label class="form-label">Anak Binaan</label>
+                    <select name="anak_binaan_id" class="form-input" required>
+                        <option value="">-- Pilih Anak Binaan --</option>
+                        @foreach($anakList as $anak)
+                            <option value="{{ $anak->id }}">{{ $anak->nama }} ({{ $anak->nik }})</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Nama Penyetor</label>
+                    <input type="text" name="pengirim" class="form-input" placeholder="Contoh: Ibu Siti (Wali)">
+                </div>
+                <div>
+                    <label class="form-label">Nominal (Rp)</label>
+                    <input type="number" name="nominal" class="form-input" min="1000" step="500" placeholder="50000" required>
+                </div>
+                <div>
+                    <label class="form-label">Metode</label>
+                    <select name="metode" class="form-input" required>
+                        <option value="tunai">Tunai di Kantor</option>
+                        <option value="transfer">Transfer Bank</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Catatan (Opsional)</label>
+                    <input type="text" name="keterangan" class="form-input" placeholder="Titipan uang saku">
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 16px;">
+                <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-main); cursor: pointer;">
+                    <input type="checkbox" name="auto_approve" value="1" checked>
+                    Langsung setujui dan tambahkan ke saldo anak
+                </label>
+                <button type="submit" class="btn-primary">Simpan Setoran Manual</button>
+            </div>
+        </form>
+    </div>
+
     <!-- Action Section -->
     <div class="sipandi-card" style="margin-bottom: 30px;">
         <div class="section-header">
@@ -78,7 +128,12 @@
                     <tr>
                         <td>{{ $t->created_at->format('d/m/y H:i') }}</td>
                         <td><strong>{{ $t->anakBinaan->nama }}</strong><br><small style="color:var(--text-muted)">{{ $t->anakBinaan->nik }}</small></td>
-                        <td>{{ $t->user->name }}</td>
+                        <td>
+                            {{ $t->pengirim ?: ($t->user->name ?? '-') }}
+                            @if($t->keterangan)
+                                <br><small style="color: var(--text-muted);">{{ $t->keterangan }}</small>
+                            @endif
+                        </td>
                         <td><span class="badge" style="background: #e2e8f0; color: #475569;">{{ strtoupper($t->metode) }}</span></td>
                         <td style="font-weight: 700;">Rp {{ number_format($t->nominal, 0, ',', '.') }}</td>
                         <td>
@@ -171,8 +226,8 @@
                                 <small style="color: var(--text-muted);">{{ $h->created_at->format('d/m/y H:i') }}</small>
                             </td>
                             <td style="font-size: 12px;">
-                                {{ $h->user->name ?? '-' }}<br>
-                                <small style="color: var(--text-muted);">{{ strtoupper($h->metode) }}</small>
+                                {{ $h->pengirim ?: ($h->user->name ?? '-') }}<br>
+                                <small style="color: var(--text-muted);">{{ strtoupper($h->metode) }}@if($h->keterangan) - {{ $h->keterangan }}@endif</small>
                             </td>
                             <td style="color: var(--success); font-weight: 600; white-space: nowrap;">+ {{ number_format($h->nominal, 0, ',', '.') }}</td>
                             <td><span class="badge badge-{{ $h->status == 'approved' ? 'approved' : 'rejected' }}">{{ $h->status }}</span></td>
@@ -186,11 +241,14 @@
         </div>
     </div>
 
-    <!-- Daftar Anak Binaan Lengkap -->
+    <!-- Daftar Anak Binaan Lengkap (CRUD) -->
     <div class="sipandi-card">
-        <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
             <h3 class="section-title">Daftar Anak Binaan ({{ $anakList->count() }} Data)</h3>
-            <input type="text" id="anakSearch" class="form-input" placeholder="Cari nama atau NIK anak binaan..." style="max-width: 300px;" onkeyup="filterAnak()">
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <input type="text" id="anakSearch" class="form-input" placeholder="Cari nama atau NIK..." style="width: 240px;" onkeyup="filterAnak()">
+                <button type="button" class="btn-primary" onclick="openModal('modalTambahAnak')">Tambah Anak Binaan</button>
+            </div>
         </div>
         <div class="sipandi-table-wrapper" style="max-height: 460px; overflow-y: auto;">
             <table class="sipandi-table" id="anakTable">
@@ -201,6 +259,7 @@
                         <th>NIK</th>
                         <th>Blok / Alamat</th>
                         <th>Saldo</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -211,10 +270,83 @@
                         <td><code>{{ $anak->nik }}</code></td>
                         <td>{{ $anak->alamat }}</td>
                         <td style="font-weight: 700; color: var(--primary); white-space: nowrap;">Rp {{ number_format($anak->saldo, 0, ',', '.') }}</td>
+                        <td style="white-space: nowrap;">
+                            <button type="button" class="action-btn" style="background: var(--primary-light); color: var(--primary-hover);"
+                                data-url="{{ route('admin.anak.update', $anak->id) }}"
+                                data-nama="{{ $anak->nama }}"
+                                data-nik="{{ $anak->nik }}"
+                                data-alamat="{{ $anak->alamat }}"
+                                data-saldo="{{ (int) $anak->saldo }}"
+                                onclick="openEditAnak(this)">Edit</button>
+                            <form action="{{ route('admin.anak.destroy', $anak->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Hapus data anak binaan ini?')">
+                                @csrf @method('DELETE')
+                                <button type="submit" class="action-btn btn-reject">Hapus</button>
+                            </form>
+                        </td>
                     </tr>
                     @endforeach
                 </tbody>
             </table>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Anak Binaan -->
+    <div id="modalTambahAnak" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 2000; align-items: center; justify-content: center; padding: 20px;">
+        <div style="background: white; border-radius: var(--radius-xl); padding: 24px; width: 100%; max-width: 460px; border: 1px solid var(--border);">
+            <h3 style="font-size: 18px; margin-bottom: 16px;">Tambah Anak Binaan</h3>
+            <form action="{{ route('admin.anak.store') }}" method="POST" style="display: grid; gap: 12px;">
+                @csrf
+                <div>
+                    <label class="form-label">Nama Lengkap</label>
+                    <input type="text" name="nama" class="form-input" required>
+                </div>
+                <div>
+                    <label class="form-label">NIK (16 digit)</label>
+                    <input type="text" name="nik" class="form-input" minlength="16" maxlength="16" required>
+                </div>
+                <div>
+                    <label class="form-label">Blok / Kamar / Alamat</label>
+                    <input type="text" name="alamat" class="form-input" required>
+                </div>
+                <div>
+                    <label class="form-label">Saldo Awal (Rp)</label>
+                    <input type="number" name="saldo" class="form-input" min="0" value="0">
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
+                    <button type="button" class="btn-primary-outline" style="padding: 10px 16px; border-radius: 8px; cursor: pointer;" onclick="closeModal('modalTambahAnak')">Batal</button>
+                    <button type="submit" class="btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Edit Anak Binaan -->
+    <div id="modalEditAnak" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 2000; align-items: center; justify-content: center; padding: 20px;">
+        <div style="background: white; border-radius: var(--radius-xl); padding: 24px; width: 100%; max-width: 460px; border: 1px solid var(--border);">
+            <h3 style="font-size: 18px; margin-bottom: 16px;">Edit Data Anak Binaan</h3>
+            <form id="formEditAnak" method="POST" style="display: grid; gap: 12px;">
+                @csrf @method('PUT')
+                <div>
+                    <label class="form-label">Nama Lengkap</label>
+                    <input type="text" id="editNama" name="nama" class="form-input" required>
+                </div>
+                <div>
+                    <label class="form-label">NIK (16 digit)</label>
+                    <input type="text" id="editNik" name="nik" class="form-input" minlength="16" maxlength="16" required>
+                </div>
+                <div>
+                    <label class="form-label">Blok / Kamar / Alamat</label>
+                    <input type="text" id="editAlamat" name="alamat" class="form-input" required>
+                </div>
+                <div>
+                    <label class="form-label">Saldo (Rp)</label>
+                    <input type="number" id="editSaldo" name="saldo" class="form-input" min="0" required>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
+                    <button type="button" class="btn-primary-outline" style="padding: 10px 16px; border-radius: 8px; cursor: pointer;" onclick="closeModal('modalEditAnak')">Batal</button>
+                    <button type="submit" class="btn-primary">Perbarui</button>
+                </div>
+            </form>
         </div>
     </div>
 @endsection
@@ -226,6 +358,20 @@
         document.querySelectorAll('#anakTable .anak-row').forEach(row => {
             row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
         });
+    }
+    function openModal(id) {
+        document.getElementById(id).style.display = 'flex';
+    }
+    function closeModal(id) {
+        document.getElementById(id).style.display = 'none';
+    }
+    function openEditAnak(btn) {
+        document.getElementById('formEditAnak').action = btn.dataset.url;
+        document.getElementById('editNama').value = btn.dataset.nama;
+        document.getElementById('editNik').value = btn.dataset.nik;
+        document.getElementById('editAlamat').value = btn.dataset.alamat;
+        document.getElementById('editSaldo').value = btn.dataset.saldo;
+        openModal('modalEditAnak');
     }
 </script>
 @endpush

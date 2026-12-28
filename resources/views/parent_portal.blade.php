@@ -166,8 +166,15 @@
                             <div class="t-left">
                                 <div class="t-icon in">+</div>
                                 <div class="t-info">
-                                    <h4>Setoran {{ $trx->metode === 'transfer' ? 'Transfer Bank' : 'Tunai Kasir' }}</h4>
+                                    <h4>Setoran {{ $trx->metode === 'transfer' ? 'Transfer Bank' : 'Tunai Kasir/Kantor' }}</h4>
                                     <p>{{ $trx->created_at->format('d M Y, H:i') }} WIB | <span class="badge badge-{{ $statusClass }}">{{ $statusLabel }}</span></p>
+                                    @if($trx->pengirim || $trx->keterangan)
+                                        <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+                                            @if($trx->pengirim)Penyetor: {{ $trx->pengirim }}@endif
+                                            @if($trx->pengirim && $trx->keterangan) | @endif
+                                            @if($trx->keterangan){{ $trx->keterangan }}@endif
+                                        </p>
+                                    @endif
                                 </div>
                             </div>
                             <div class="t-right">

@@ -151,4 +151,85 @@ class TransaksiController extends Controller
         $transaksi->update(['status' => 'rejected']);
         return redirect()->back()->with('success', 'Transaksi telah ditolak.');
     }
+
+    // Input Manual Setoran di Kantor (Admin)
+    public function storeManualDeposit(Request $request)
+    {
+        $validated = $request->validate([
+            'anak_binaan_id' => 'required|exists:anak_binaan,id',
+            'nominal' => 'required|numeric|min:1000',
+            'metode' => 'required|in:tunai,transfer',
+            'pengirim' => 'nullable|string|max:255',
+            'keterangan' => 'nullable|string|max:500',
+            'auto_approve' => 'nullable|boolean',
+        ]);
+
+        $autoApprove = $request->boolean('auto_approve', true);
+        $status = $autoApprove ? 'approved' : 'pending';
+
+        DB::transaction(function () use ($validated, $status) {
+            Transaksi::create([
+                'user_id' => Auth::id(),
+                'anak_binaan_id' => $validated['anak_binaan_id'],
+                'nominal' => $validated['nominal'],
+                'metode' => $validated['metode'],
+                'pengirim' => $validated['pengirim'] ?: 'Datang langsung ke kantor',
+                'keterangan' => $validated['keterangan'] ?? null,
+                'status' => $status,
+            ]);
+
+            if ($status === 'approved') {
+                $anak = AnakBinaan::findOrFail($validated['anak_binaan_id']);
+                $anak->increment('saldo', $validated['nominal']);
+            }
+        });
+
+        $msg = $status === 'approved'
+            ? 'Setoran manual dicatat dan saldo anak binaan langsung bertambah.'
+            : 'Setoran manual dicatat ke antrean validasi.';
+
+        return redirect()->back()->with('success', $msg);
+    }
+
+    // CRUD Anak Binaan (Admin)
+    public function storeAnak(Request $request)
+    {
+        $validated = $request->validate([
+            'nama' => 'required|string|max:255',
+            'nik' => 'required|string|size:16|unique:anak_binaan,nik',
+            'alamat' => 'required|string|max:500',
+            'saldo' => 'nullable|numeric|min:0',
+        ]);
+
+        AnakBinaan::create([
+            'nama' => $validated['nama'],
+            'nik' => $validated['nik'],
+            'alamat' => $validated['alamat'],
+            'saldo' => $validated['saldo'] ?? 0,
+        ]);
+
+        return redirect()->back()->with('success', 'Data anak binaan berhasil ditambahkan.');
+    }
+
+    public function updateAnak(Request $request, AnakBinaan $anak)
+    {
+        $validated = $request->validate([
+            'nama' => 'required|string|max:255',
+            'nik' => 'required|string|size:16|unique:anak_binaan,nik,' . $anak->id,
+            'alamat' => 'required|string|max:500',
+            'saldo' => 'required|numeric|min:0',
+        ]);
+
+        $anak->update($validated);
+
+        return redirect()->back()->with('success', "Data {$anak->nama} berhasil diperbarui.");
+    }
+
+    public function destroyAnak(AnakBinaan $anak)
+    {
+        $nama = $anak->nama;
+        $anak->delete();
+
+        return redirect()->back()->with('success', "Data {$nama} berhasil dihapus.");
+    }
 }

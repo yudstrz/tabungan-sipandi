@@ -18,6 +18,8 @@ class Transaksi extends Model
         'metode',
         'bukti',
         'status',
+        'pengirim',
+        'keterangan',
     ];
 
     public function user()
